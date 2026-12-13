@@ -12,7 +12,7 @@
 
 - **渐进式披露，拒绝上下文膨胀**：遵循 `agentskills.io` 规范与 `writing-for-agents` 信息层级——`description` 作为精准触发指针，大块领域知识全部按分支放入 `references/` 按需读取。
 - **确定性护栏优于长篇说教**：将极简工程纪律（[`rules/coding-guardrails.md`](./rules/coding-guardrails.md)）与工具链硬门禁（`vp check`、`@buildkitgg/oxlint-plugin-anti-slop`、`knip` 与写后消融实验）结合，真正按住 AI 过度设计。
-- **单一真相源，多端开箱即用**：仓库根目录直接提供 `plugin.json`、`.claude-plugin/`、`.codex-plugin/` 与 `.cursor-plugin/` 清单，共享同一套 `skills/` 与 `rules/`。
+- **单一真相源，多端开箱即用**：仓库根目录直接提供 `.antigravity-plugin/`、`.claude-plugin/`、`.codex-plugin/` 与 `.cursor-plugin/` 清单，共享同一套 `skills/` 与 `rules/`。
 
 ---
 
@@ -50,12 +50,12 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 
 ### 方式三：多端插件根目录清单支持
 
-| 工具 | 根目录清单 | 共享资产 |
+| 工具 | 根目录清单 | 支持能力 |
 | :--- | :--- | :--- |
-| **Antigravity (AGY)** | [`plugin.json`](./plugin.json) | `skills/` + `rules/AGENTS.md` |
-| **Claude Code** | [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) | `skills/` |
-| **OpenAI Codex** | [`.codex-plugin/plugin.json`](./.codex-plugin/plugin.json) | `skills/` |
-| **Cursor** | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) | `skills/` + `rules/*.md` |
+| **Antigravity (AGY)** | [`.antigravity-plugin/plugin.json`](./.antigravity-plugin/plugin.json) | 自动加载 `skills/` + `rules/*.md` |
+| **Cursor** | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) | 自动加载 `skills/` + `rules/*.mdc` |
+| **OpenAI Codex** | [`.codex-plugin/plugin.json`](./.codex-plugin/plugin.json) | 自动加载 `skills/`（规则通过项目 `AGENTS.md` 引入 `rules/*.md`） |
+| **Claude Code** | [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) | 自动加载 `skills/`（规则通过项目 `CLAUDE.md` `@import` 或 `.claude/rules/` 引入 `rules/*.md`） |
 
 ---
 
@@ -74,9 +74,15 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 
 ---
 
-## 通用编码规则（`rules/`）
+## 模块化规则（`rules/`）
 
-- [`rules/coding-guardrails.md`](./rules/coding-guardrails.md)（已软链为 `rules/AGENTS.md`）：<45 行可注入业务项目的硬核纪律，融合 Karpathy 编码铁律与 Deep Modules（*简洁优先*、*单实现不抽接口*、*三次法则*、*删除测试*、*外科手术式修改*、*目标驱动验证*）。
+按职责拆分的极简规则源（`rules/*.md` 面向 AGY，通过 `pnpm run sync:rules` 自动同步生成 Cursor 所需的 `rules/*.mdc`）：
+
+| 规则 | 约束重点 | 源文件 |
+| :--- | :--- | :--- |
+| **anti-overengineering** | 简洁优先、Seam 铁律（单实现＝假想抽象）、三次法则、删除测试 | [`rules/anti-overengineering.md`](./rules/anti-overengineering.md) |
+| **surgical-changes** | 仅改任务必需行、禁止顺手重构、只清理自身改动产生的孤儿代码 | [`rules/surgical-changes.md`](./rules/surgical-changes.md) |
+| **think-and-verify** | 写前暴露假设与权衡、真实测试与 Lint 验证、禁止静默压制报错 | [`rules/think-and-verify.md`](./rules/think-and-verify.md) |
 
 ---
 

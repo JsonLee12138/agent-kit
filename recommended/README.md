@@ -24,4 +24,4 @@ These third-party skills complement `agent-kit` well, but are **not** bundled or
 | :--- | :--- | :--- | :--- |
 | `unslop` | `cursor/plugins` | Strip AI-sounding prose from docs and writing | `npx skills add cursor/plugins --skill unslop` |
 | `dry-refactoring` | `kucherenko/jscpd` | Eliminate cross-file copy-paste duplication detected by `jscpd` | `npx skills add kucherenko/jscpd --skill dry-refactoring` |
-| `karpathy-guidelines` | `forrestchang/andrej-karpathy-skills` | Standalone `CLAUDE.md` rules if not using `agent-kit/rules/coding-guardrails.md` | `npx skills add forrestchang/andrej-karpathy-skills --skill karpathy-guidelines` |
+| `karpathy-guidelines` | `forrestchang/andrej-karpathy-skills` | Standalone `CLAUDE.md` rules if not using `agent-kit/rules/` | `npx skills add forrestchang/andrej-karpathy-skills --skill karpathy-guidelines` |

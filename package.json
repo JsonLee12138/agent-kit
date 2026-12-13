@@ -2,7 +2,7 @@
   "name": "@jsonlee/agent-kit",
   "version": "1.0.0",
   "type": "module",
-  "description": "Curated AI agent skills, anti-overengineering rules, Vite+ / Oxlint guardrails, and multi-tool plugin manifests.",
+  "description": "Curated AI agent skills, modular anti-overengineering rules, Vite+ / Oxlint guardrails, and multi-tool plugin manifests.",
   "author": "JsonLee12138 <https://github.com/JsonLee12138>",
   "license": "MIT",
   "homepage": "https://github.com/JsonLee12138/agent-kit#readme",
@@ -29,7 +29,8 @@
   "files": [
     "skills",
     "rules",
-    "plugin.json",
+    "assets",
+    ".antigravity-plugin",
     ".claude-plugin",
     ".codex-plugin",
     ".cursor-plugin",
@@ -41,7 +42,8 @@
     "access": "public"
   },
   "scripts": {
-    "validate": "python3 skills/skill-creator/scripts/quick_validate.py --all skills",
+    "sync:rules": "python3 scripts/sync-rules.py",
+    "validate": "python3 scripts/sync-rules.py --check && python3 skills/skill-creator/scripts/quick_validate.py --all skills",
     "skills:list": "npx skills add . --list"
   }
 }

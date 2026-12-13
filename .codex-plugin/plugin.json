@@ -1,7 +1,7 @@
 {
   "name": "agent-kit",
   "version": "1.0.0",
-  "description": "Curated AI agent skills, anti-overengineering rules, Vite+ / Oxlint guardrails, and modern design pattern gates.",
+  "description": "Curated AI agent skills, Vite+ / Oxlint guardrails, local ablation & two-axis diff review workflows, and modern design pattern gates.",
   "author": {
     "name": "JsonLee12138",
     "url": "https://github.com/JsonLee12138"
@@ -9,5 +9,29 @@
   "homepage": "https://github.com/JsonLee12138/agent-kit#readme",
   "repository": "https://github.com/JsonLee12138/agent-kit",
   "license": "MIT",
-  "skills": "./skills"
+  "keywords": [
+    "agent-skills",
+    "anti-overengineering",
+    "vite-plus",
+    "oxlint",
+    "code-review",
+    "design-patterns"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Agent Kit",
+    "shortDescription": "Anti-overengineering skills, Vite+ / Oxlint guardrails, and local diff workflows",
+    "longDescription": "Modular Agent Skills for scaffolding and linting Vite+ projects with anti-slop checks, simplifying diffs via ablation studies, running two-axis local reviews, and guarding against premature design patterns.",
+    "developerName": "JsonLee12138",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "websiteURL": "https://github.com/JsonLee12138/agent-kit",
+    "defaultPrompt": [
+      "Simplify my current diff using an ablation study.",
+      "Run a two-axis Standards and Spec review on my changes.",
+      "Configure Vite+ with Oxlint anti-slop, knip, and vp hooks."
+    ],
+    "brandColor": "#1FA669",
+    "logo": "./assets/logo.svg"
+  }
 }

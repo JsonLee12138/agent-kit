@@ -1,14 +1,32 @@
 {
+  "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
   "name": "agent-kit",
+  "displayName": "Agent Kit",
   "version": "1.0.0",
-  "description": "Curated AI agent skills, anti-overengineering rules, Vite+ / Oxlint guardrails, and modern design pattern gates.",
+  "description": "Curated AI agent skills, modular anti-overengineering rules, Vite+ / Oxlint guardrails, and local diff simplification/review workflows.",
   "author": {
-    "name": "JsonLee12138",
-    "url": "https://github.com/JsonLee12138"
+    "name": "JsonLee12138"
   },
   "homepage": "https://github.com/JsonLee12138/agent-kit#readme",
   "repository": "https://github.com/JsonLee12138/agent-kit",
   "license": "MIT",
-  "skills": "./skills",
-  "rules": "./rules/*.md"
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "agent-skills",
+    "anti-overengineering",
+    "vite-plus",
+    "oxlint",
+    "code-review",
+    "design-patterns"
+  ],
+  "category": "developer-tools",
+  "tags": [
+    "workflow",
+    "linting",
+    "review",
+    "anti-overengineering",
+    "vite-plus"
+  ],
+  "skills": "./skills/",
+  "rules": "./rules/"
 }

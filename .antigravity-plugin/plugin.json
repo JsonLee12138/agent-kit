@@ -1,9 +1,9 @@
 {
-  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "agent-kit",
   "displayName": "Agent Kit",
   "version": "1.0.0",
-  "description": "Curated AI agent skills, anti-overengineering rules, Vite+ / Oxlint guardrails, local diff simplification/review workflows, and modern design pattern gates.",
+  "description": "Curated AI agent skills, modular anti-overengineering rules, Vite+ / Oxlint guardrails, and local diff simplification/review workflows.",
+  "logo": "assets/logo.svg",
   "author": {
     "name": "JsonLee12138",
     "url": "https://github.com/JsonLee12138"
@@ -13,7 +13,6 @@
   "suggestedPrompts": [
     "Run /agent-kit:simplify-diff to ablate over-engineered changes in the working tree",
     "Run /agent-kit:review-diff for a two-axis Standards and Spec review before committing",
-    "Run /agent-kit:vite-plus to scaffold or migrate a project to Vite+",
-    "Run /agent-kit:vp-lint to configure Oxlint, anti-slop, knip, and vp hooks"
+    "Run /agent-kit:vite-plus or /agent-kit:vp-lint to set up Vite+, Oxlint anti-slop, and knip"
   ]
 }

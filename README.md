@@ -12,7 +12,7 @@
 
 - **Progressive Disclosure, Zero Context Bloat**: Built on the `agentskills.io` standard and `writing-for-agents` hierarchy—descriptions act as sharp context pointers, while heavy domain references load only when triggered.
 - **Deterministic Guardrails Over Long Prompts**: Combines concise anti-overengineering rules ([`rules/coding-guardrails.md`](./rules/coding-guardrails.md)) with hard toolchain gates (`vp check`, `@buildkitgg/oxlint-plugin-anti-slop`, `knip`, and ablation checks).
-- **Single Source, Multi-Tool Ready**: Root manifests (`plugin.json`, `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`) share one unified `skills/` and `rules/` source of truth.
+- **Single Source, Multi-Tool Ready**: Root manifests (`.antigravity-plugin/`, `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`) share one unified `skills/` and `rules/` source of truth.
 
 ---
 
@@ -52,12 +52,12 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 
 ### Option 3: Multi-Tool Root Plugin Manifests
 
-| Tool | Root Manifest | Shared Assets |
+| Tool | Root Manifest | Capabilities |
 | :--- | :--- | :--- |
-| **Antigravity (AGY)** | [`plugin.json`](./plugin.json) | `skills/` + `rules/AGENTS.md` |
-| **Claude Code** | [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) | `skills/` |
-| **OpenAI Codex** | [`.codex-plugin/plugin.json`](./.codex-plugin/plugin.json) | `skills/` |
-| **Cursor** | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) | `skills/` + `rules/*.md` |
+| **Antigravity (AGY)** | [`.antigravity-plugin/plugin.json`](./.antigravity-plugin/plugin.json) | Auto-loads `skills/` + `rules/*.md` |
+| **Cursor** | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) | Auto-loads `skills/` + `rules/*.mdc` |
+| **OpenAI Codex** | [`.codex-plugin/plugin.json`](./.codex-plugin/plugin.json) | Auto-loads `skills/` (include `rules/*.md` via project `AGENTS.md`) |
+| **Claude Code** | [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) | Auto-loads `skills/` (include `rules/*.md` via project `CLAUDE.md` `@import` or `.claude/rules/`) |
 
 ---
 
@@ -76,9 +76,15 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 
 ---
 
-## Universal Rules (`rules/`)
+## Modular Rules (`rules/`)
 
-- [`rules/coding-guardrails.md`](./rules/coding-guardrails.md) *(linked as `rules/AGENTS.md`)* — Concise (<45 lines) project-injectable rules fusing Karpathy's coding disciplines with Deep Modules (*Simplicity First*, *One Adapter = Hypothetical Seam*, *Rule of Three*, *Deletion Test*, *Surgical Changes*, *Goal-Driven Verification*).
+Focused `always_on` rule sources (`rules/*.md` for AGY, with paired `rules/*.mdc` generated for Cursor via `pnpm run sync:rules`):
+
+| Rule | Focus | Source |
+| :--- | :--- | :--- |
+| **anti-overengineering** | Simplicity First, Seam rule (*1 adapter = hypothetical*), Rule of Three, Deletion Test | [`rules/anti-overengineering.md`](./rules/anti-overengineering.md) |
+| **surgical-changes** | Diff-scoped edits only, no drive-by refactoring, clean only your own unused code | [`rules/surgical-changes.md`](./rules/surgical-changes.md) |
+| **think-and-verify** | Surface assumptions & tradeoffs, verify with real tests/lint, zero suppression | [`rules/think-and-verify.md`](./rules/think-and-verify.md) |
 
 ---
 
