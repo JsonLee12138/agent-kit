@@ -1,0 +1,45 @@
+name: Release npm
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: https://registry.npmjs.org/
+
+      - name: Verify tag matches package.json version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
+            echo "Tag version ($TAG_VERSION) does not match package.json version ($PKG_VERSION)"
+            exit 1
+          fi
+
+      - name: Check rules sync
+        run: python3 scripts/sync-rules.py --check
+
+      - name: Validate skills
+        run: python3 skills/skill-creator/scripts/quick_validate.py --all skills
+
+      - name: Run CLI tests
+        run: node --test tests/cli.test.mjs
+
+      # For private GitHub repositories, remove --provenance.
+      - name: Publish to npm
+        run: npm publish --provenance --access public

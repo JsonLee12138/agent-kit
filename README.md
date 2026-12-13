@@ -2,7 +2,7 @@
 
 [中文文档](./README.zh.md)
 
-[![npm version](https://img.shields.io/npm/v/@jsonlee/agent-kit?style=flat&colorA=080f12&colorB=1fa669)](https://www.npmjs.com/package/@jsonlee/agent-kit)
+[![npm version](https://img.shields.io/npm/v/@jsonlee_12138/agent-kit?style=flat&colorA=080f12&colorB=1fa669)](https://www.npmjs.com/package/@jsonlee_12138/agent-kit)
 [![License: MIT](https://img.shields.io/github/license/JsonLee12138/agent-kit?style=flat&colorA=080f12&colorB=1fa669)](./LICENSE)
 [![Agent Skills](https://img.shields.io/badge/standard-agentskills.io-1fa669?style=flat&colorA=080f12)](https://agentskills.io)
 
@@ -11,30 +11,57 @@
 ## Why Agent Kit?
 
 - **Progressive Disclosure, Zero Context Bloat**: Built on the `agentskills.io` standard and `writing-for-agents` hierarchy—descriptions act as sharp context pointers, while heavy domain references load only when triggered.
-- **Deterministic Guardrails Over Long Prompts**: Combines concise anti-overengineering rules ([`rules/coding-guardrails.md`](./rules/coding-guardrails.md)) with hard toolchain gates (`vp check`, `@buildkitgg/oxlint-plugin-anti-slop`, `knip`, and ablation checks).
+- **Deterministic Guardrails Over Long Prompts**: Combines concise anti-overengineering rules ([`rules/`](./rules/)) with hard toolchain gates (`vp check`, `@buildkitgg/oxlint-plugin-anti-slop`, `knip`, and ablation checks).
 - **Single Source, Multi-Tool Ready**: Root manifests (`.antigravity-plugin/`, `.claude-plugin/`, `.codex-plugin/`, `.cursor-plugin/`) share one unified `skills/` and `rules/` source of truth.
 
 ---
 
 ## Quick Install
 
-### Option 1: Project Sync via npm (`skills sync`)
+### Option 1: Project-Level Sync (`agent-kit sync`)
 
-Keep project-level skills synced via your package manager:
+Install as a devDependency and keep both **Skills** and **Rules** synced for **Antigravity (AGY)** and **Cursor** via `prepare`:
 
 ```bash
-pnpm i -D skills @jsonlee/agent-kit
+pnpm i -D @jsonlee_12138/agent-kit
 ```
 
 ```json
 {
   "scripts": {
-    "prepare": "skills sync -y"
+    "prepare": "agent-kit sync"
   }
 }
 ```
 
-### Option 2: Direct CLI (`npx skills add`)
+Manual project install / sync / uninstall:
+
+```bash
+# Auto-detect AGY (~/.gemini/config) / Cursor (~/.cursor), or specify --target agy|cursor|all
+pnpm exec agent-kit install
+pnpm exec agent-kit sync --target all
+pnpm exec agent-kit uninstall
+```
+
+- **Antigravity (AGY)** syncs the full plugin bundle to `.agents/plugins/agent-kit/`.
+- **Cursor** syncs rules to `.cursor/rules/agent-kit/*.mdc` and skills to `.cursor/skills/<skill>/` (tracked via `.manifest.json` so stale skills are pruned cleanly without touching your own rules/skills).
+
+### Option 2: Global Plugin Install (`install -g`)
+
+```bash
+# Auto-detect installed clients, or pass --target agy|cursor|all
+npx @jsonlee_12138/agent-kit install -g
+
+# Uninstall global plugin
+npx @jsonlee_12138/agent-kit uninstall -g
+```
+
+- **Antigravity (AGY)** installs to `~/.gemini/config/plugins/agent-kit/`.
+- **Cursor** installs a local plugin copy to `~/.cursor/plugins/local/agent-kit/`.
+
+### Option 3: Skills-Only CLI (`npx skills`)
+
+If you only need `skills/` (e.g. for Claude Code, Codex, or standalone skills):
 
 ```bash
 # Interactive install
@@ -50,7 +77,7 @@ npx skills add JsonLee12138/agent-kit --all
 npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff review-diff -g
 ```
 
-### Option 3: Multi-Tool Root Plugin Manifests
+### Multi-Tool Root Plugin Manifests
 
 | Tool | Root Manifest | Capabilities |
 | :--- | :--- | :--- |

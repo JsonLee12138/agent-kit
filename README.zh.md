@@ -2,7 +2,7 @@
 
 [English](./README.md)
 
-[![npm version](https://img.shields.io/npm/v/@jsonlee/agent-kit?style=flat&colorA=080f12&colorB=1fa669)](https://www.npmjs.com/package/@jsonlee/agent-kit)
+[![npm version](https://img.shields.io/npm/v/@jsonlee_12138/agent-kit?style=flat&colorA=080f12&colorB=1fa669)](https://www.npmjs.com/package/@jsonlee_12138/agent-kit)
 [![License: MIT](https://img.shields.io/github/license/JsonLee12138/agent-kit?style=flat&colorA=080f12&colorB=1fa669)](./LICENSE)
 [![Agent Skills](https://img.shields.io/badge/standard-agentskills.io-1fa669?style=flat&colorA=080f12)](https://agentskills.io)
 
@@ -11,28 +11,57 @@
 ## 核心设计理念
 
 - **渐进式披露，拒绝上下文膨胀**：遵循 `agentskills.io` 规范与 `writing-for-agents` 信息层级——`description` 作为精准触发指针，大块领域知识全部按分支放入 `references/` 按需读取。
-- **确定性护栏优于长篇说教**：将极简工程纪律（[`rules/coding-guardrails.md`](./rules/coding-guardrails.md)）与工具链硬门禁（`vp check`、`@buildkitgg/oxlint-plugin-anti-slop`、`knip` 与写后消融实验）结合，真正按住 AI 过度设计。
+- **确定性护栏优于长篇说教**：将极简工程纪律（[`rules/`](./rules/)）与工具链硬门禁（`vp check`、`@buildkitgg/oxlint-plugin-anti-slop`、`knip` 与写后消融实验）结合，真正按住 AI 过度设计。
 - **单一真相源，多端开箱即用**：仓库根目录直接提供 `.antigravity-plugin/`、`.claude-plugin/`、`.codex-plugin/` 与 `.cursor-plugin/` 清单，共享同一套 `skills/` 与 `rules/`。
 
 ---
 
 ## 快速安装
 
-### 方式一：通过 npm 在项目中同步（`skills sync`）
+### 方式一：项目级同步（`agent-kit sync`）
+
+作为开发依赖安装，并通过 `prepare` 脚本自动向当前项目同步 **Antigravity (AGY)** 与 **Cursor** 的 **Skills + Rules**：
 
 ```bash
-pnpm i -D skills @jsonlee/agent-kit
+pnpm i -D @jsonlee_12138/agent-kit
 ```
 
 ```json
 {
   "scripts": {
-    "prepare": "skills sync -y"
+    "prepare": "agent-kit sync"
   }
 }
 ```
 
-### 方式二：通过 `skills` CLI 直接安装
+手动执行项目级安装、同步与卸载：
+
+```bash
+# 自动探测本机 AGY (~/.gemini/config) / Cursor (~/.cursor)，或通过 --target agy|cursor|all 指定
+pnpm exec agent-kit install
+pnpm exec agent-kit sync --target all
+pnpm exec agent-kit uninstall
+```
+
+- **Antigravity (AGY)**：完整同步为项目插件 `.agents/plugins/agent-kit/`。
+- **Cursor**：规则同步至 `.cursor/rules/agent-kit/*.mdc`，技能同步至 `.cursor/skills/<skill>/`（通过 `.manifest.json` 追踪受管技能，升级删旧技能与卸载均不会误删用户自有文件）。
+
+### 方式二：全局插件安装（`install -g`）
+
+```bash
+# 自动探测本机客户端，或通过 --target agy|cursor|all 指定
+npx @jsonlee_12138/agent-kit install -g
+
+# 卸载全局插件
+npx @jsonlee_12138/agent-kit uninstall -g
+```
+
+- **Antigravity (AGY)**：安装至 `~/.gemini/config/plugins/agent-kit/`。
+- **Cursor**：以真实文件拷贝方式安装至 `~/.cursor/plugins/local/agent-kit/`。
+
+### 方式三：仅安装 Skills（`npx skills`）
+
+如果只需要同步 `skills/`（例如用于 Claude Code、Codex 或仅使用部分 Skill）：
 
 ```bash
 # 交互式安装
@@ -48,7 +77,7 @@ npx skills add JsonLee12138/agent-kit --all
 npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff review-diff -g
 ```
 
-### 方式三：多端插件根目录清单支持
+### 多端插件根目录清单支持
 
 | 工具 | 根目录清单 | 支持能力 |
 | :--- | :--- | :--- |
