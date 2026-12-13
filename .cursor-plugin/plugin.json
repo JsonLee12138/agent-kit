@@ -1,0 +1,14 @@
+{
+  "name": "agent-kit",
+  "version": "1.0.0",
+  "description": "Curated AI agent skills, anti-overengineering rules, Vite+ / Oxlint guardrails, and modern design pattern gates.",
+  "author": {
+    "name": "JsonLee12138",
+    "url": "https://github.com/JsonLee12138"
+  },
+  "homepage": "https://github.com/JsonLee12138/agent-kit#readme",
+  "repository": "https://github.com/JsonLee12138/agent-kit",
+  "license": "MIT",
+  "skills": "./skills",
+  "rules": "./rules/*.md"
+}
