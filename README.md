@@ -105,12 +105,13 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 
 ## Modular Rules (`rules/`)
 
-Two cohesive `always_on` rule sources (`rules/*.md` for AGY, with paired `rules/*.mdc` generated for Cursor via `pnpm run sync:rules`):
+Three cohesive rule sources (`rules/*.md` for AGY, with paired `rules/*.mdc` generated for Cursor via `pnpm run sync:rules`):
 
-| Rule | Focus | Source |
-| :--- | :--- | :--- |
-| **karpathy-guidelines** | Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution | [`rules/karpathy-guidelines.md`](./rules/karpathy-guidelines.md) |
-| **antfu-conventions** | Code organization, explicit imports/types, why-only comments, and strict CI gate discipline | [`rules/antfu-conventions.md`](./rules/antfu-conventions.md) |
+| Rule | Activation | Focus | Source |
+| :--- | :--- | :--- | :--- |
+| **karpathy-guidelines** | `always_on` | Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution | [`rules/karpathy-guidelines.md`](./rules/karpathy-guidelines.md) |
+| **antfu-conventions** | `always_on` | Code organization, explicit imports/types, why-only comments, and strict CI gate discipline | [`rules/antfu-conventions.md`](./rules/antfu-conventions.md) |
+| **skills-generator** | `model_decision` | Doc-to-skills generation & SHA-tracked incremental updates (adapted from `antfu/skills/AGENTS.md`) | [`rules/skills-generator.md`](./rules/skills-generator.md) |
 
 ---
 
