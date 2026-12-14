@@ -105,13 +105,12 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 
 ## 模块化规则（`rules/`）
 
-按职责拆分的极简规则源（`rules/*.md` 面向 AGY，通过 `pnpm run sync:rules` 自动同步生成 Cursor 所需的 `rules/*.mdc`）：
+两套高内聚规则源（`rules/*.md` 面向 AGY，通过 `pnpm run sync:rules` 自动同步生成 Cursor 所需的 `rules/*.mdc`）：
 
 | 规则 | 约束重点 | 源文件 |
 | :--- | :--- | :--- |
-| **anti-overengineering** | 简洁优先、Seam 铁律（单实现＝假想抽象）、三次法则、删除测试 | [`rules/anti-overengineering.md`](./rules/anti-overengineering.md) |
-| **surgical-changes** | 仅改任务必需行、禁止顺手重构、只清理自身改动产生的孤儿代码 | [`rules/surgical-changes.md`](./rules/surgical-changes.md) |
-| **think-and-verify** | 写前暴露假设与权衡、真实测试与 Lint 验证、禁止静默压制报错 | [`rules/think-and-verify.md`](./rules/think-and-verify.md) |
+| **karpathy-guidelines** | 写前思考暴露假设、简洁优先、外科手术式改动与目标驱动验证 | [`rules/karpathy-guidelines.md`](./rules/karpathy-guidelines.md) |
+| **antfu-conventions** | 单一职责与类型拆分、显式导入/返回值、只写 Why 注释及零容忍 CI 门禁 | [`rules/antfu-conventions.md`](./rules/antfu-conventions.md) |
 
 ---
 

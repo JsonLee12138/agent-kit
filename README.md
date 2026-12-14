@@ -105,13 +105,12 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 
 ## Modular Rules (`rules/`)
 
-Focused `always_on` rule sources (`rules/*.md` for AGY, with paired `rules/*.mdc` generated for Cursor via `pnpm run sync:rules`):
+Two cohesive `always_on` rule sources (`rules/*.md` for AGY, with paired `rules/*.mdc` generated for Cursor via `pnpm run sync:rules`):
 
 | Rule | Focus | Source |
 | :--- | :--- | :--- |
-| **anti-overengineering** | Simplicity First, Seam rule (*1 adapter = hypothetical*), Rule of Three, Deletion Test | [`rules/anti-overengineering.md`](./rules/anti-overengineering.md) |
-| **surgical-changes** | Diff-scoped edits only, no drive-by refactoring, clean only your own unused code | [`rules/surgical-changes.md`](./rules/surgical-changes.md) |
-| **think-and-verify** | Surface assumptions & tradeoffs, verify with real tests/lint, zero suppression | [`rules/think-and-verify.md`](./rules/think-and-verify.md) |
+| **karpathy-guidelines** | Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution | [`rules/karpathy-guidelines.md`](./rules/karpathy-guidelines.md) |
+| **antfu-conventions** | Code organization, explicit imports/types, why-only comments, and strict CI gate discipline | [`rules/antfu-conventions.md`](./rules/antfu-conventions.md) |
 
 ---
 
