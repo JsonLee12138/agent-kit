@@ -28,5 +28,5 @@
     "vite-plus"
   ],
   "skills": "./skills/",
-  "rules": "./rules/"
+  "rules": "./.cursor/rules/"
 }

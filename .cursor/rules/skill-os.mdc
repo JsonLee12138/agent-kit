@@ -2,7 +2,7 @@
 description: "Guide for generating or updating Agent Skills from upstream project documentation (sources/, GENERATION.md SHA tracking, categorized references, and concise LLM-oriented synthesis)."
 alwaysApply: false
 ---
-# Skills Generator
+# Skill OS
 
 > Adapted from [`antfu/skills/AGENTS.md`](https://github.com/antfu/skills/blob/main/AGENTS.md) for generating [Agent Skills](https://agentskills.io/home) from project documentation.
 

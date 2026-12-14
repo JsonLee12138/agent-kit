@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Deterministic sync from rules/*.md (AGY source) to rules/*.mdc (Cursor rules).
+Deterministic sync from rules/*.md (AGY source) to .cursor/rules/*.mdc (Cursor rules).
 Usage:
-  python3 scripts/sync-rules.py          # Generate/update .mdc files
-  python3 scripts/sync-rules.py --check  # Verify .mdc files are in sync and no orphans exist
+  python3 scripts/sync-rules.py          # Generate/update .cursor/rules/*.mdc files
+  python3 scripts/sync-rules.py --check  # Verify .mdc files are in sync and no stray/orphan files exist
 """
 
 import re
@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RULES_DIR = ROOT / "rules"
+CURSOR_RULES_DIR = ROOT / ".cursor" / "rules"
 
 
 def split_frontmatter(text: str, path: Path) -> tuple[dict[str, str], str]:
@@ -67,23 +68,31 @@ def main() -> int:
     expected_stems = {p.stem for p in md_files}
     drifted: list[str] = []
 
+    # Fail if any stray .mdc files remain in rules/
+    for stray_mdc in sorted(RULES_DIR.glob("*.mdc")):
+        drifted.append(f"Stray .mdc inside rules/ (must be in .cursor/rules/): {stray_mdc.name}")
+
+    if not check_only:
+        CURSOR_RULES_DIR.mkdir(parents=True, exist_ok=True)
+
     for md_path in md_files:
         fields, body = split_frontmatter(md_path.read_text(encoding="utf-8"), md_path)
         expected_mdc = render_mdc(fields, body)
-        mdc_path = md_path.with_suffix(".mdc")
+        mdc_path = CURSOR_RULES_DIR / f"{md_path.stem}.mdc"
 
         if check_only:
             if not mdc_path.exists():
-                drifted.append(f"Missing: {mdc_path.name}")
+                drifted.append(f"Missing: .cursor/rules/{mdc_path.name}")
             elif mdc_path.read_text(encoding="utf-8") != expected_mdc:
-                drifted.append(f"Out of sync: {mdc_path.name}")
+                drifted.append(f"Out of sync: .cursor/rules/{mdc_path.name}")
         else:
             mdc_path.write_text(expected_mdc, encoding="utf-8")
-            print(f"[SYNC] {md_path.name} -> {mdc_path.name}")
+            print(f"[SYNC] rules/{md_path.name} -> .cursor/rules/{mdc_path.name}")
 
-    for mdc_path in sorted(RULES_DIR.glob("*.mdc")):
-        if mdc_path.stem not in expected_stems:
-            drifted.append(f"Orphaned .mdc without .md source: {mdc_path.name}")
+    if CURSOR_RULES_DIR.is_dir():
+        for mdc_path in sorted(CURSOR_RULES_DIR.glob("*.mdc")):
+            if mdc_path.stem not in expected_stems:
+                drifted.append(f"Orphaned .mdc without rules/*.md source: .cursor/rules/{mdc_path.name}")
 
     if drifted:
         for msg in drifted:
@@ -91,7 +100,7 @@ def main() -> int:
         return 1
 
     if check_only:
-        print(f"[PASS] All {len(md_files)} rule .mdc files are in sync")
+        print(f"[PASS] All {len(md_files)} .cursor/rules/*.mdc files are in sync")
     return 0
 
 

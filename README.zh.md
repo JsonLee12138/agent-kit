@@ -82,7 +82,7 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 | 工具 | 根目录清单 | 支持能力 |
 | :--- | :--- | :--- |
 | **Antigravity (AGY)** | [`.antigravity-plugin/plugin.json`](./.antigravity-plugin/plugin.json) | 自动加载 `skills/` + `rules/*.md` |
-| **Cursor** | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) | 自动加载 `skills/` + `rules/*.mdc` |
+| **Cursor** | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) | 自动加载 `skills/` + `.cursor/rules/*.mdc` |
 | **OpenAI Codex** | [`.codex-plugin/plugin.json`](./.codex-plugin/plugin.json) | 自动加载 `skills/`（规则通过项目 `AGENTS.md` 引入 `rules/*.md`） |
 | **Claude Code** | [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) | 自动加载 `skills/`（规则通过项目 `CLAUDE.md` `@import` 或 `.claude/rules/` 引入 `rules/*.md`） |
 
@@ -105,13 +105,13 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 
 ## 模块化规则（`rules/`）
 
-三套高内聚规则源（`rules/*.md` 面向 AGY，通过 `pnpm run sync:rules` 自动同步生成 Cursor 所需的 `rules/*.mdc`）：
+三套高内聚规则源（`rules/*.md` 面向 AGY，通过 `pnpm run sync:rules` 自动同步生成 Cursor 所需的 `.cursor/rules/*.mdc`）：
 
 | 规则 | 触发模式 | 约束重点 | 源文件 |
 | :--- | :--- | :--- | :--- |
 | **karpathy-guidelines** | `always_on` | 写前思考暴露假设、简洁优先、外科手术式改动与目标驱动验证 | [`rules/karpathy-guidelines.md`](./rules/karpathy-guidelines.md) |
 | **antfu-conventions** | `always_on` | 单一职责与类型拆分、显式导入/返回值、只写 Why 注释及零容忍 CI 门禁 | [`rules/antfu-conventions.md`](./rules/antfu-conventions.md) |
-| **skills-generator** | `model_decision` | 基于上游文档生成 Agent Skills 与 SHA 增量同步规范（改编自 `antfu/skills/AGENTS.md`） | [`rules/skills-generator.md`](./rules/skills-generator.md) |
+| **skill-os** | `model_decision` | 基于上游文档生成 Agent Skills 与 SHA 增量同步规范（改编自 `antfu/skills/AGENTS.md`） | [`rules/skill-os.md`](./rules/skill-os.md) |
 
 ---
 

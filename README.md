@@ -82,7 +82,7 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 | Tool | Root Manifest | Capabilities |
 | :--- | :--- | :--- |
 | **Antigravity (AGY)** | [`.antigravity-plugin/plugin.json`](./.antigravity-plugin/plugin.json) | Auto-loads `skills/` + `rules/*.md` |
-| **Cursor** | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) | Auto-loads `skills/` + `rules/*.mdc` |
+| **Cursor** | [`.cursor-plugin/plugin.json`](./.cursor-plugin/plugin.json) | Auto-loads `skills/` + `.cursor/rules/*.mdc` |
 | **OpenAI Codex** | [`.codex-plugin/plugin.json`](./.codex-plugin/plugin.json) | Auto-loads `skills/` (include `rules/*.md` via project `AGENTS.md`) |
 | **Claude Code** | [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) | Auto-loads `skills/` (include `rules/*.md` via project `CLAUDE.md` `@import` or `.claude/rules/`) |
 
@@ -105,13 +105,13 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 
 ## Modular Rules (`rules/`)
 
-Three cohesive rule sources (`rules/*.md` for AGY, with paired `rules/*.mdc` generated for Cursor via `pnpm run sync:rules`):
+Three cohesive rule sources (`rules/*.md` for AGY, with paired `.cursor/rules/*.mdc` generated for Cursor via `pnpm run sync:rules`):
 
 | Rule | Activation | Focus | Source |
 | :--- | :--- | :--- | :--- |
 | **karpathy-guidelines** | `always_on` | Think Before Coding, Simplicity First, Surgical Changes, and Goal-Driven Execution | [`rules/karpathy-guidelines.md`](./rules/karpathy-guidelines.md) |
 | **antfu-conventions** | `always_on` | Code organization, explicit imports/types, why-only comments, and strict CI gate discipline | [`rules/antfu-conventions.md`](./rules/antfu-conventions.md) |
-| **skills-generator** | `model_decision` | Doc-to-skills generation & SHA-tracked incremental updates (adapted from `antfu/skills/AGENTS.md`) | [`rules/skills-generator.md`](./rules/skills-generator.md) |
+| **skill-os** | `model_decision` | Doc-to-skills generation & SHA-tracked incremental updates (adapted from `antfu/skills/AGENTS.md`) | [`rules/skill-os.md`](./rules/skill-os.md) |
 
 ---
 
