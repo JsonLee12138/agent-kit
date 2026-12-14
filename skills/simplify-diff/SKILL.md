@@ -11,7 +11,7 @@ Cut the current diff down to the smallest, clearest, robust change by testing ea
 
 - **Preserve behavior**: Simplify only; never add features, alter public APIs, or fix unrelated bugs (report out-of-scope findings separately).
 - **Strict diff scope**: Touch only code added or modified by the current change. Never refactor surrounding codebase files.
-- **Verify every batch**: Run the project's checks (prefer `vp check && vp test`; otherwise project lint, typecheck, and tests) after each cut batch. If a cut breaks behavior, revert it immediately—that piece is now proven needed.
+- **Verify every batch**: Run the project's checks (prefer `vp check && knip && vp test`; otherwise project lint, typecheck, dead-code check, and tests) after each cut batch. If a cut breaks behavior, revert it immediately—that piece is now proven needed. If no test covers a removed piece, reason through reachable edge cases explicitly or keep it; never treat an uncovered passing test run as proof that a guard was unneeded.
 - **Clarity over line golf**: Never collapse readable branches into dense nested ternaries or cryptic one-liners. Target the fewest concepts a reader must hold.
 - **Local only**: Never commit, push, or touch PRs.
 
