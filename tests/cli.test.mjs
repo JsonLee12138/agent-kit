@@ -18,6 +18,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "..");
 const CLI_PATH = path.join(REPO_ROOT, "bin", "agent-kit.mjs");
+const PKG_VERSION = JSON.parse(readFileSync(path.join(REPO_ROOT, "package.json"), "utf8")).version;
 
 const EXPECTED_SKILLS = readdirSync(path.join(REPO_ROOT, "skills"), { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(path.join(REPO_ROOT, "skills", d.name, "SKILL.md")))
@@ -54,11 +55,11 @@ function runCli(args, { home, cwd }) {
   });
 }
 
-test("--version prints 0.1.0 and --help prints usage", () => {
+test("--version prints package version and --help prints usage", () => {
   const sb = createSandbox();
   try {
     const versionOut = runCli(["--version"], { home: sb.home, cwd: sb.project }).trim();
-    assert.equal(versionOut, "0.1.0");
+    assert.equal(versionOut, PKG_VERSION);
 
     const helpOut = runCli(["--help"], { home: sb.home, cwd: sb.project });
     assert.match(helpOut, /Usage:/);
@@ -163,7 +164,7 @@ test("Cursor project install, sync prunes stale managed skills, uninstall preser
     assert.ok(existsSync(manifestPath));
 
     const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-    assert.equal(manifest.version, "0.1.0");
+    assert.equal(manifest.version, PKG_VERSION);
     assert.deepEqual(manifest.skills, EXPECTED_SKILLS);
 
     for (const rule of EXPECTED_CURSOR_RULES) {
