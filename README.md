@@ -97,6 +97,7 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 | **vp-lint** | Unified `vite.config.ts` linting (`typeAware` + `typeCheck`), `@buildkitgg/oxlint-plugin-anti-slop`, `knip`, `vp hooks` | [`skills/vp-lint`](./skills/vp-lint/SKILL.md) |
 | **simplify-diff** | Post-implementation ablation study to cut speculative wrappers, one-use helpers, and bloat | [`skills/simplify-diff`](./skills/simplify-diff/SKILL.md) |
 | **review-diff** | Local two-axis diff review: Standards & Maintenance Surface vs Spec & Scope Creep | [`skills/review-diff`](./skills/review-diff/SKILL.md) |
+| **qa-case-tdd** | QA test-case-first ATDD: business cases (EP/BVA/ST/DT/NEG) -> human gate -> boundary acceptance TDD -> isolated review | [`skills/qa-case-tdd`](./skills/qa-case-tdd/SKILL.md) |
 | **design-patterns** | Anti-overengineering pattern gatekeeper + 8 domain references (GoF, Concurrency, Cloud, DDD, UI, AI) | [`skills/design-patterns`](./skills/design-patterns/SKILL.md) |
 | **unocss-shadcn** | `unocss-preset-shadcn` + `unocss-preset-animations`, themes in `uno.config`, empty Tailwind CLI anchor | [`skills/unocss-shadcn`](./skills/unocss-shadcn/SKILL.md) |
 | **actions-npm** | GitHub Actions npm Trusted Publishing (OIDC) without `NPM_TOKEN` | [`skills/actions-npm`](./skills/actions-npm/SKILL.md) |
