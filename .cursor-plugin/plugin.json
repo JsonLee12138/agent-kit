@@ -2,7 +2,7 @@
   "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
   "name": "agent-kit",
   "displayName": "Agent Kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Curated AI agent skills, modular anti-overengineering rules, Vite+ / Oxlint guardrails, and local diff simplification/review workflows.",
   "author": {
     "name": "JsonLee12138"

@@ -1,6 +1,6 @@
 {
   "name": "@jsonlee_12138/agent-kit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Curated AI agent skills, modular anti-overengineering rules, Vite+ / Oxlint guardrails, and multi-tool plugin manifests.",
   "author": "JsonLee12138 <https://github.com/JsonLee12138>",
