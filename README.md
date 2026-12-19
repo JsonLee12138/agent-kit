@@ -95,6 +95,8 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 | **skill-creator** | Create, refactor, and validate skills with `writing-for-agents` + sprawl/link checks | [`skills/skill-creator`](./skills/skill-creator/SKILL.md) |
 | **vite-plus** | Official Vite+ (`vp`) create, migrate, and upgrade workflows powered by live `llms-full.txt` | [`skills/vite-plus`](./skills/vite-plus/SKILL.md) |
 | **vp-lint** | Unified `vite.config.ts` linting (`typeAware` + `typeCheck`), `@buildkitgg/oxlint-plugin-anti-slop`, `knip`, `vp hooks` | [`skills/vp-lint`](./skills/vp-lint/SKILL.md) |
+| **go-lint** | Unified `.golangci.yml` v2 (`gofumpt` + `goimports` + anti-slop + `nolintlint`), `deadcode`, `go mod tidy -diff`, `lefthook` | [`skills/go-lint`](./skills/go-lint/SKILL.md) |
+| **rust-lint** | Workspace `Cargo.toml` lints (`pedantic` + anti-slop + `#[expect]`-only), `clippy.toml` test exceptions, `cargo-machete`, `lefthook` | [`skills/rust-lint`](./skills/rust-lint/SKILL.md) |
 | **simplify-diff** | Post-implementation ablation study to cut speculative wrappers, one-use helpers, and bloat | [`skills/simplify-diff`](./skills/simplify-diff/SKILL.md) |
 | **review-diff** | Local two-axis diff review: Standards & Maintenance Surface vs Spec & Scope Creep | [`skills/review-diff`](./skills/review-diff/SKILL.md) |
 | **qa-case-tdd** | QA test-case-first ATDD: business cases (EP/BVA/ST/DT/NEG) -> human gate -> boundary acceptance TDD -> isolated review | [`skills/qa-case-tdd`](./skills/qa-case-tdd/SKILL.md) |

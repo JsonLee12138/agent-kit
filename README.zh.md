@@ -95,6 +95,8 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 | **skill-creator** | 融合 `writing-for-agents` 规范与自动化膨胀/断链校验的元技能 | [`skills/skill-creator`](./skills/skill-creator/SKILL.md) |
 | **vite-plus** | Vite+ (`vp`) 新建、迁移与升级工作流（动态读取官方 `llms-full.txt`） | [`skills/vite-plus`](./skills/vite-plus/SKILL.md) |
 | **vp-lint** | 统一 `vite.config.ts` 规范（`typeAware` + `typeCheck`）、`@buildkitgg/oxlint-plugin-anti-slop`、`knip` 与 `vp hooks` | [`skills/vp-lint`](./skills/vp-lint/SKILL.md) |
+| **go-lint** | 统一 `.golangci.yml` v2（`gofumpt` + `goimports` + anti-slop + `nolintlint`）、`deadcode`、`go mod tidy -diff` 与 `lefthook` | [`skills/go-lint`](./skills/go-lint/SKILL.md) |
+| **rust-lint** | Workspace `Cargo.toml` 规范（`pedantic` + anti-slop + 强制 `#[expect]`）、`clippy.toml` 测试豁免、`cargo-machete` 与 `lefthook` | [`skills/rust-lint`](./skills/rust-lint/SKILL.md) |
 | **simplify-diff** | 写后消融实验（Ablation Study）：试删多余封装/单次 helper 并用测试验证 | [`skills/simplify-diff`](./skills/simplify-diff/SKILL.md) |
 | **review-diff** | 本地双轴隔离评审：代码规范与维护面（含 Fowler 坏味道）vs 需求与 Scope Creep | [`skills/review-diff`](./skills/review-diff/SKILL.md) |
 | **qa-case-tdd** | 测试工程师用例驱动 TDD：先写业务测试用例（等价类/边界值/状态迁移/异常流）→ 人工确认 → 边界验收测试锁红 → 独立核验 | [`skills/qa-case-tdd`](./skills/qa-case-tdd/SKILL.md) |
