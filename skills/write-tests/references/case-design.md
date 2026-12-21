@@ -1,6 +1,6 @@
 # QA Test Case Design Methods & Template
 
-Use this reference during **Phase 1** to design rigorous, unambiguous business test cases before any code is written.
+Use this reference in **Mode A** (and when mapping complex business flows in Mode B) to design rigorous, unambiguous business test cases.
 
 ## Five Design Methods
 
@@ -52,5 +52,5 @@ Write to the resolved path (default: `<repo-root>/.test-cases/<feature>.md`):
 
 - **Priority**: `P0` (release blocker / core contract), `P1` (important edge, permission, or error flow), `P2` (nice-to-have / low-risk edge).
 - **Target Layer**: `Boundary Integration` | `E2E` | `Pure Unit` | `Manual-Only`.
-- **Optional `[HOLDOUT]`**: Append `[HOLDOUT]` to the scenario title when a critical edge/security case should be withheld from Phase 2/3 code generation and verified only in Phase 4.
-- **Living Spec Maintenance**: When requirements change later, update existing rows in place and mark retired cases as `[DEPRECATED]` instead of creating separate `v2` or `fix` files.
+- **Optional `[HOLDOUT]`**: Append `[HOLDOUT]` to the scenario title when a critical edge/security case should be held back from implementation prompts and checked during downstream ATDD/verification.
+- **Living Spec Maintenance**: Update existing rows in place as requirements evolve and mark retired cases `[DEPRECATED]`.

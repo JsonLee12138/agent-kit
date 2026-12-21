@@ -98,8 +98,10 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 | **go-lint** | 统一 `.golangci.yml` v2（`gofumpt` + `goimports` + anti-slop + `nolintlint`）、`deadcode`、`go mod tidy -diff` 与 `lefthook` | [`skills/go-lint`](./skills/go-lint/SKILL.md) |
 | **rust-lint** | Workspace `Cargo.toml` 规范（`pedantic` + anti-slop + 强制 `#[expect]`）、`clippy.toml` 测试豁免、`cargo-machete` 与 `lefthook` | [`skills/rust-lint`](./skills/rust-lint/SKILL.md) |
 | **simplify-diff** | 写后消融实验（Ablation Study）：试删多余封装/单次 helper 并用测试验证 | [`skills/simplify-diff`](./skills/simplify-diff/SKILL.md) |
+| **simplify-tests** | 测试集消融与反注水清理：剔除过度 mock/冗余单测，先将唯一守卫升维到边界测试再删除旧单测 | [`skills/simplify-tests`](./skills/simplify-tests/SKILL.md) |
 | **review-diff** | 本地双轴隔离评审：代码规范与维护面（含 Fowler 坏味道）vs 需求与 Scope Creep | [`skills/review-diff`](./skills/review-diff/SKILL.md) |
-| **qa-case-tdd** | 测试工程师用例驱动 TDD：先写业务测试用例（等价类/边界值/状态迁移/异常流）→ 人工确认 → 边界验收测试锁红 → 独立核验 | [`skills/qa-case-tdd`](./skills/qa-case-tdd/SKILL.md) |
+| **write-tests** | QA 业务测试用例规范（`.test-cases/`）与边界集成测试编写/质量审计 | [`skills/write-tests`](./skills/write-tests/SKILL.md) |
+| **qa-case-tdd** | 用例驱动 ATDD：已确认 `.test-cases/` 用例 → 锁红与 Holdout → 最小实现 → 独立 Mutation 核验 | [`skills/qa-case-tdd`](./skills/qa-case-tdd/SKILL.md) |
 | **design-patterns** | 防过度设计门控 + 8 大领域按需参考（GoF 现代替代 / 并发 / 云原生分布式 / DDD / 前端 / AI Agent） | [`skills/design-patterns`](./skills/design-patterns/SKILL.md) |
 | **unocss-shadcn** | 必配双预设 + 主题收敛至 `uno.config` + 空 Tailwind 配置锚点兼容 `shadcn` CLI | [`skills/unocss-shadcn`](./skills/unocss-shadcn/SKILL.md) |
 | **actions-npm** | GitHub Actions npm Trusted Publishing（OIDC 无密钥发布） | [`skills/actions-npm`](./skills/actions-npm/SKILL.md) |

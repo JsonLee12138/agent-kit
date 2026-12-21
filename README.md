@@ -98,8 +98,10 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 | **go-lint** | Unified `.golangci.yml` v2 (`gofumpt` + `goimports` + anti-slop + `nolintlint`), `deadcode`, `go mod tidy -diff`, `lefthook` | [`skills/go-lint`](./skills/go-lint/SKILL.md) |
 | **rust-lint** | Workspace `Cargo.toml` lints (`pedantic` + anti-slop + `#[expect]`-only), `clippy.toml` test exceptions, `cargo-machete`, `lefthook` | [`skills/rust-lint`](./skills/rust-lint/SKILL.md) |
 | **simplify-diff** | Post-implementation ablation study to cut speculative wrappers, one-use helpers, and bloat | [`skills/simplify-diff`](./skills/simplify-diff/SKILL.md) |
+| **simplify-tests** | Test-suite ablation & anti-slop pruning: cut over-mocked/redundant unit tests and consolidate sole guards to public boundaries | [`skills/simplify-tests`](./skills/simplify-tests/SKILL.md) |
 | **review-diff** | Local two-axis diff review: Standards & Maintenance Surface vs Spec & Scope Creep | [`skills/review-diff`](./skills/review-diff/SKILL.md) |
-| **qa-case-tdd** | QA test-case-first ATDD: business cases (EP/BVA/ST/DT/NEG) -> human gate -> boundary acceptance TDD -> isolated review | [`skills/qa-case-tdd`](./skills/qa-case-tdd/SKILL.md) |
+| **write-tests** | QA business test-case specs (`.test-cases/`) and boundary-focused automated test authoring & audit | [`skills/write-tests`](./skills/write-tests/SKILL.md) |
+| **qa-case-tdd** | Case-driven ATDD: approved `.test-cases/` spec -> locked RED + holdouts -> minimal GREEN -> isolated mutation audit | [`skills/qa-case-tdd`](./skills/qa-case-tdd/SKILL.md) |
 | **design-patterns** | Anti-overengineering pattern gatekeeper + 8 domain references (GoF, Concurrency, Cloud, DDD, UI, AI) | [`skills/design-patterns`](./skills/design-patterns/SKILL.md) |
 | **unocss-shadcn** | `unocss-preset-shadcn` + `unocss-preset-animations`, themes in `uno.config`, empty Tailwind CLI anchor | [`skills/unocss-shadcn`](./skills/unocss-shadcn/SKILL.md) |
 | **actions-npm** | GitHub Actions npm Trusted Publishing (OIDC) without `NPM_TOKEN` | [`skills/actions-npm`](./skills/actions-npm/SKILL.md) |
