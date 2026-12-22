@@ -1,6 +1,6 @@
 {
   "name": "agent-kit",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Curated AI agent skills, Vite+ / Oxlint guardrails, local ablation & two-axis diff review workflows, and modern design pattern gates.",
   "author": {
     "name": "JsonLee12138",
