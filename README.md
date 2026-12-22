@@ -96,7 +96,7 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 | **vite-plus** | Official Vite+ (`vp`) create, migrate, and upgrade workflows powered by live `llms-full.txt` | [`skills/vite-plus`](./skills/vite-plus/SKILL.md) |
 | **vp-lint** | Unified `vite.config.ts` linting (`typeAware` + `typeCheck`), `@buildkitgg/oxlint-plugin-anti-slop`, `knip`, `vp hooks` | [`skills/vp-lint`](./skills/vp-lint/SKILL.md) |
 | **go-lint** | Unified `.golangci.yml` v2 (`gofumpt` + `goimports` + anti-slop + `nolintlint`), `deadcode`, `go mod tidy -diff`, `lefthook` | [`skills/go-lint`](./skills/go-lint/SKILL.md) |
-| **rust-lint** | Workspace `Cargo.toml` lints (`pedantic` + anti-slop + `#[expect]`-only), `clippy.toml` test exceptions, `cargo-machete`, `lefthook` | [`skills/rust-lint`](./skills/rust-lint/SKILL.md) |
+| **rust-best-practices** | Workspace `Cargo.toml` lints (`pedantic` + anti-slop + `#[expect]`-only), idiomatic error/unsafe/API boundaries, build profiles, `target/` & Docker/CI caching, cross-compilation | [`skills/rust-best-practices`](./skills/rust-best-practices/SKILL.md) |
 | **simplify-diff** | Post-implementation ablation study to cut speculative wrappers, one-use helpers, and bloat | [`skills/simplify-diff`](./skills/simplify-diff/SKILL.md) |
 | **simplify-tests** | Test-suite ablation & anti-slop pruning: cut over-mocked/redundant unit tests and consolidate sole guards to public boundaries | [`skills/simplify-tests`](./skills/simplify-tests/SKILL.md) |
 | **review-diff** | Local two-axis diff review: Standards & Maintenance Surface vs Spec & Scope Creep | [`skills/review-diff`](./skills/review-diff/SKILL.md) |
@@ -133,6 +133,7 @@ Legacy skills moved out of `skills/` and excluded from npm packaging & `skills` 
 | Deprecated Skill | Status / Replacement | Location |
 | :--- | :--- | :--- |
 | `eslint-config` | Replaced by [`vp-lint`](./skills/vp-lint/SKILL.md) | [`deprecated/eslint-config`](./deprecated/eslint-config) |
+| `rust-lint` | Consolidated into [`rust-best-practices`](./skills/rust-best-practices/SKILL.md) | [`deprecated/rust-lint`](./deprecated/rust-lint) |
 | `vite-tanstack` | Superseded by TanStack Start & [`vite-plus`](./skills/vite-plus/SKILL.md) | [`deprecated/vite-tanstack`](./deprecated/vite-tanstack) |
 | `components` | Archived to avoid premature component layer bloat | [`deprecated/components`](./deprecated/components) |
 | `makefile` | Archived | [`deprecated/makefile`](./deprecated/makefile) |

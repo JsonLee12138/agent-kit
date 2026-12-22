@@ -96,7 +96,7 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 | **vite-plus** | Vite+ (`vp`) 新建、迁移与升级工作流（动态读取官方 `llms-full.txt`） | [`skills/vite-plus`](./skills/vite-plus/SKILL.md) |
 | **vp-lint** | 统一 `vite.config.ts` 规范（`typeAware` + `typeCheck`）、`@buildkitgg/oxlint-plugin-anti-slop`、`knip` 与 `vp hooks` | [`skills/vp-lint`](./skills/vp-lint/SKILL.md) |
 | **go-lint** | 统一 `.golangci.yml` v2（`gofumpt` + `goimports` + anti-slop + `nolintlint`）、`deadcode`、`go mod tidy -diff` 与 `lefthook` | [`skills/go-lint`](./skills/go-lint/SKILL.md) |
-| **rust-lint** | Workspace `Cargo.toml` 规范（`pedantic` + anti-slop + 强制 `#[expect]`）、`clippy.toml` 测试豁免、`cargo-machete` 与 `lefthook` | [`skills/rust-lint`](./skills/rust-lint/SKILL.md) |
+| **rust-best-practices** | Rust 全链路最佳实践：Workspace `Cargo.toml` 规范与 `#[expect]` 门禁、编码/API/`unsafe` 边界、构建 Profile、`target/` 与 Docker/CI 缓存、交叉编译 | [`skills/rust-best-practices`](./skills/rust-best-practices/SKILL.md) |
 | **simplify-diff** | 写后消融实验（Ablation Study）：试删多余封装/单次 helper 并用测试验证 | [`skills/simplify-diff`](./skills/simplify-diff/SKILL.md) |
 | **simplify-tests** | 测试集消融与反注水清理：剔除过度 mock/冗余单测，先将唯一守卫升维到边界测试再删除旧单测 | [`skills/simplify-tests`](./skills/simplify-tests/SKILL.md) |
 | **review-diff** | 本地双轴隔离评审：代码规范与维护面（含 Fowler 坏味道）vs 需求与 Scope Creep | [`skills/review-diff`](./skills/review-diff/SKILL.md) |
@@ -133,6 +133,7 @@ npx skills add JsonLee12138/agent-kit --skill vite-plus vp-lint simplify-diff re
 | 已废弃 Skill | 迁移 / 替代说明 | 归档位置 |
 | :--- | :--- | :--- |
 | `eslint-config` | 由 [`vp-lint`](./skills/vp-lint/SKILL.md) 接替 | [`deprecated/eslint-config`](./deprecated/eslint-config) |
+| `rust-lint` | 已整合至 [`rust-best-practices`](./skills/rust-best-practices/SKILL.md) | [`deprecated/rust-lint`](./deprecated/rust-lint) |
 | `vite-tanstack` | 已转向 TanStack Start 与 [`vite-plus`](./skills/vite-plus/SKILL.md) | [`deprecated/vite-tanstack`](./deprecated/vite-tanstack) |
 | `components` | 已归档（避免过早分层抽象） | [`deprecated/components`](./deprecated/components) |
 | `makefile` | 已归档 | [`deprecated/makefile`](./deprecated/makefile) |
