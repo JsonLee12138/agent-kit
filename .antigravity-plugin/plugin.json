@@ -1,7 +1,7 @@
 {
   "name": "agent-kit",
   "displayName": "Agent Kit",
-  "version": "0.1.4",
+  "version": "0.1.5-beta.0",
   "description": "Curated AI agent skills, modular anti-overengineering rules, Vite+ / Oxlint guardrails, and local diff simplification/review workflows.",
   "logo": "assets/logo.svg",
   "author": {
