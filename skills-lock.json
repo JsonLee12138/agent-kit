@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "darwin-skill": {
+      "commit": "e6f02b9f08ca3326d224bacf1c7392e0ab9625d4",
+      "computedHash": "76440665e145880174d9adf4c61ae52b88a9d02930dba58c2a4369c54519536b",
+      "skillPath": "SKILL.md",
+      "source": "alchaincyf/darwin-skill",
+      "sourceType": "github"
+    },
+    "huashu-nuwa": {
+      "commit": "c012a1adc62fe545d1d78119e75df0a96c12dd84",
+      "computedHash": "407dacb3b24d2e33bb4db40bbb5067845940b70b8728eb1e9157852bba79d871",
+      "skillPath": "SKILL.md",
+      "source": "alchaincyf/nuwa-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
