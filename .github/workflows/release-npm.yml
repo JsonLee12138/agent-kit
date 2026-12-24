@@ -42,4 +42,14 @@ jobs:
 
       # For private GitHub repositories, remove --provenance.
       - name: Publish to npm
-        run: npm publish --provenance --access public
+        run: |
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          case "$PKG_VERSION" in
+            *-alpha*) DIST_TAG="alpha" ;;
+            *-beta*)  DIST_TAG="beta" ;;
+            *-rc*)    DIST_TAG="rc" ;;
+            *-next*)  DIST_TAG="next" ;;
+            *-*)      DIST_TAG="canary" ;;
+            *)        DIST_TAG="latest" ;;
+          esac
+          npm publish --provenance --access public --tag "$DIST_TAG"
